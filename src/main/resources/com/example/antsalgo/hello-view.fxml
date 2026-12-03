@@ -1,16 +1,101 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.canvas.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.example.antsalgo.HelloController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
+<BorderPane fx:id="rootPane" prefHeight="650.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.antsalgo.HelloController">
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
+    <left>
+        <TabPane fx:id="mainTabPane" prefHeight="650.0" prefWidth="640.0" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
+
+            <tabs>
+                <Tab fx:id="graphTab" text="Graph">
+                    <content>
+                        <AnchorPane fx:id="graphContainer" minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="640.0">
+                            <children>
+                                <Canvas fx:id="graphCanvas" height="600.0" width="640.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+                            </children>
+                        </AnchorPane>
+                    </content>
+                </Tab>
+
+                <Tab fx:id="tableTab" text="Table">
+                    <content>
+                        <VBox fx:id="tableTabRoot" minHeight="0.0" minWidth="0.0" prefHeight="600.0" prefWidth="640.0" spacing="8.0">
+                            <padding>
+                                <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+                            </padding>
+                            <children>
+                                <Label fx:id="adjacencyLabel" text="Матрица смежности графа" />
+                                <TableView fx:id="adjacencyTable" editable="true" VBox.vgrow="ALWAYS" />
+                                <HBox fx:id="tableButtonsBox" spacing="8.0" alignment="CENTER_RIGHT">
+                                    <children>
+                                        <Button fx:id="addNodeButton"    text="+ вершина" minWidth="110.0"/>
+                                        <Button fx:id="removeNodeButton" text="− вершина" minWidth="110.0"/>
+                                        <Button fx:id="randomMatrixButton" text="Рандом"  minWidth="110.0"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Button fx:id="applyMatrixButton" text="Применить" defaultButton="true" minWidth="110.0"/>
+                                        <Button fx:id="resetMatrixButton" text="Сбросить"  minWidth="110.0"/>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </left>
+
+    <right>
+        <ScrollPane fx:id="settingsScrollPane" fitToWidth="true" hbarPolicy="NEVER" prefHeight="650.0" prefWidth="320.0" BorderPane.alignment="CENTER">
+            <content>
+                <VBox fx:id="settingsBox" prefWidth="300.0" spacing="10.0">
+                    <padding>
+                        <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
+                    </padding>
+                    <children>
+
+                        <Label fx:id="algorithmParamsHeader" style="-fx-font-weight: bold; -fx-font-size: 13px;" text="Параметры алгоритма" />
+
+                        <Label fx:id="antCountLabel" text="Количество муравьёв:" />
+                        <Spinner fx:id="antCountSpinner" editable="true" prefWidth="300.0" />
+
+                        <Label fx:id="iterationsLabel" text="Количество итераций:" />
+                        <Spinner fx:id="iterationsSpinner" editable="true" prefWidth="300.0" />
+
+                        <Separator />
+
+                        <Label fx:id="alphaLabel" text="α (влияние феромона): 1.0" />
+                        <Slider fx:id="alphaSlider" blockIncrement="0.1" majorTickUnit="0.5" max="5.0" min="0.0" showTickLabels="true" showTickMarks="true" value="1.0" />
+
+                        <Label fx:id="betaLabel" text="β (влияние расстояния): 3.0" />
+                        <Slider fx:id="betaSlider" blockIncrement="0.1" majorTickUnit="1.0" max="10.0" min="0.0" showTickLabels="true" showTickMarks="true" value="3.0" />
+
+                        <Label fx:id="rhoLabel" text="ρ (испарение феромона): 0.5" />
+                        <Slider fx:id="rhoSlider" blockIncrement="0.01" majorTickUnit="0.1" max="1.0" min="0.0" showTickLabels="true" showTickMarks="true" value="0.5" />
+
+                        <Label fx:id="initialPheromoneLabel" text="Начальный феромон: 0.10" />
+                        <Slider fx:id="initialPheromoneSlider" blockIncrement="0.01" majorTickUnit="0.1" max="1.0" min="0.01" showTickLabels="true" showTickMarks="true" value="0.1" />
+
+                        <Separator />
+
+                        <Label fx:id="controlsHeader" style="-fx-font-weight: bold; -fx-font-size: 13px;" text="Управление" />
+
+                        <Button fx:id="startButton" maxWidth="Infinity" text="Старт" />
+                        <Button fx:id="pauseButton" maxWidth="Infinity" text="Пауза" />
+                        <Button fx:id="resetButton" maxWidth="Infinity" text="Сброс" />
+                        <Button fx:id="showBestButton" maxWidth="Infinity" text="Показать лучший маршрут" />
+
+                        <Separator />
+
+                        <Label fx:id="statusLabel" style="-fx-text-fill: #444;" text="Статус: ожидание" wrapText="true" />
+
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </right>
+
+</BorderPane>
